@@ -3,8 +3,13 @@ import { getUserById, updateUser, updateAvatar } from '../services/users.js';
 export async function getCurrentUser (req,res ) {
   try {const user = await getUserById(req.user.id);
     if(!user)
-      return res.status(404).json({ message: 'Користувача не знайдено'});
-    res.json({ user });
+      return res.status(404).json({
+        status: 404,
+        message: 'Користувача не знайдено'});
+    res.status(200).json({
+status: 200,
+message: 'Дані користувача отримано успішно',
+      data: user, });
 } catch (error) {
   res.status(500).json({ message: 'Помилка сервера' });
   console.error(error);

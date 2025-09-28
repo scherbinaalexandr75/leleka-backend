@@ -22,7 +22,7 @@ const setupSession = (res, session) => {
     expires: new Date(Date.now() + ONE_DAY),
   });
   res.cookie('accessToken', session.accessToken, {
-    httpOnly: true,
+    httpOnly: false,
     expires: new Date(Date.now() + ONE_DAY),
   });
 };
@@ -41,7 +41,7 @@ export const refreshUserSessionController = async (req, res) => {
 
   // Ми дозволяємо помилці з сервісу "пройти" до ctrlWrapper
  const session = await refreshUserSession({
-//  sessionId: req.cookies.sessionId,
+ sessionId: req.cookies.sessionId,
  refreshToken: req.cookies.refreshToken,
  });
 
@@ -126,13 +126,15 @@ export const loginUserController = async (req, res) => {
   });
 
   res.cookie('accessToken', session.accessToken, {
-    httpOnly: true,
+    httpOnly: false,
     expires: new Date(Date.now() + ONE_DAY),
   });
 
   res.json({
     status: 200,
     message: 'Successfully logged in a user!',
-    data: user,
+    data: {
+      user
+    },
   });
 };
